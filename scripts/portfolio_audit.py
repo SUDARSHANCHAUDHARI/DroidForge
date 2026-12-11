@@ -132,7 +132,8 @@ def git_state(repo):
     try:
         branch = subprocess.run(["git", "-C", str(repo), "rev-parse", "--abbrev-ref", "HEAD"],
                                 capture_output=True, text=True, timeout=30)
-        dirty = subprocess.run(["git", "-C", str(repo), "status", "--porcelain"],
+        # core.fsmonitor off: a scanned repo's local config must not run a program on `git status`.
+        dirty = subprocess.run(["git", "-C", str(repo), "-c", "core.fsmonitor=false", "status", "--porcelain"],
                                capture_output=True, text=True, timeout=30)
     except (OSError, subprocess.SubprocessError):
         return None, None
@@ -188,12 +189,18 @@ def audit_app(repo, min_target=None, tracked=tracked_files, git=git_state):
     return row
 
 
+def md(text):
+    """Escape scanned text (folder, branch, build values) so it cannot break or inject into Markdown."""
+    text = re.sub(r"[\\`|\[\]<>&*_#]", lambda m: "\\" + m.group(0), str(text))
+    return re.sub(r"[\r\n]+", " ", text)
+
+
 def table(rows):
     head = ["App", "versionName (code)", "min/target/compile", "AGP", "Kotlin", "Signing", "R8", "Git", "Issues"]
     out = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
     for r in rows:
         git = "-" if r["branch"] is None else f"{r['branch']}" + (f", {r['uncommitted']} changed" if r["uncommitted"] else "")
-        out.append("| " + " | ".join([
+        out.append("| " + " | ".join(md(c) for c in [
             r["app"], f"{r['versionName'] or '?'} ({r['versionCode'] or '?'})",
             f"{r['minSdk'] or '?'}/{r['targetSdk'] or '?'}/{r['compileSdk'] or '?'}",
             r["agp"] or "-", r["kotlin"] or "-", "yes" if r["releaseSigning"] else "NO",
@@ -223,7 +230,7 @@ def main(argv=None):
     print(f"\n{len(rows)} apps, {len(issues)} issues" + (f" (targetSdk floor {a.min_target})" if a.min_target else
                                                          " (no targetSdk floor given)"))
     for app, issue in issues:
-        print(f"- {app}: {issue}")
+        print(f"- {md(app)}: {md(issue)}")
     return 0
 
 
