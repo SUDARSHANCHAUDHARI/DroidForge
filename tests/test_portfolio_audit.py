@@ -144,6 +144,15 @@ class Audit(unittest.TestCase):
         make(self.root / "a" / "b" / "c", "TooDeep", GOOD_KTS)
         self.assertEqual(sorted(p.name for p in pa.find_apps(self.root)), ["A", "B"])
 
+    def test_table_escapes_scanned_text(self):
+        repo = make(self.root, "Evil|App", GOOD_KTS)
+        r = pa.audit_app(repo, None, tracked=lambda _r: [], git=lambda _r: ("x\n| <img src=y> [a](b) `c` & \\", 0))
+        row = pa.table([r]).splitlines()[2]
+        self.assertEqual(row.count("|") - row.count("\\|"), 10)  # 9 columns, no injected cells
+        self.assertNotIn("\n", row)
+        for escaped in ("Evil\\|App", "\\<img src=y\\>", "\\[a\\](b)", "\\`c\\`", "\\&", "\\\\"):
+            self.assertIn(escaped, row)
+
     def test_main_json_and_empty(self):
         make(self.root, "A", GOOD_KTS)
         buf = io.StringIO()
