@@ -55,6 +55,13 @@ The plugin manages 22+ Android apps in production under SudarshanTechLabs.
 
 ## Installation
 
+With Claude Code 2.1.275 or later, one line is enough:
+```bash
+/plugin install droidforge --marketplace SUDARSHANCHAUDHARI/DroidForge
+```
+
+On an older version, use two steps.
+
 **Step 1 — Add the marketplace**
 ```bash
 /plugin marketplace add SUDARSHANCHAUDHARI/DroidForge
