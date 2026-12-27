@@ -23,6 +23,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   `rootProject.file(...)` (for example `config/version.properties` with `VERSION_CODE` and
   `VERSION_MAJOR/MINOR/PATCH`): it edits that file and leaves the build file alone
 
+### Fixed
+- Installed copies now get updates: `version` is no longer pinned in the manifests, so Claude Code
+  treats every commit on `main` as a new version (#32)
+
 ## [1.0.0] — 2026-04-06
 
 ### Added

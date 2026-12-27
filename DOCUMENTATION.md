@@ -512,7 +512,6 @@ plugins {
   "github_pages": {
     "privacy_policy_pattern": "https://yourhandle.github.io/{appname}-privacy-policy/"
   },
-  "plugin_version": "1.0.0",
   "configured_at": "2026-04-06"
 }
 ```

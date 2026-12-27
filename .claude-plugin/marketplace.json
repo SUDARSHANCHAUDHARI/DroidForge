@@ -10,7 +10,6 @@
     {
       "name": "droidforge",
       "description": "Automate every repetitive Android dev task — keystore creation, signing config, version bumping, Gradle version catalog management, new app scaffolding, and release checklists. Run /droidforge:setup once per project. All commands use your saved config automatically.",
-      "version": "1.0.0",
       "source": "./",
       "category": "android",
       "author": {
