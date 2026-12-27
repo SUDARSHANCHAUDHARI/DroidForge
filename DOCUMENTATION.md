@@ -75,7 +75,7 @@ DROIDFORGE SETUP COMPLETE
 Developer:      Jane Smith (JaneTechLabs)
 GitHub:         janecoder
 Package prefix: com.janecoder
-Keystore pass:  not stored — read from $DROIDFORGE_KEYSTORE_PASSWORD
+Keystore pass:  not stored — you type it into keytool yourself
 Country:        United States (US)
 City:           New York
 
@@ -134,21 +134,19 @@ NEXT STEPS:
 
 Generate a keystore for an Android app.
 
-**Always shows the full `keytool` command before running. Never executes without explicit user confirmation.**
+**Shows the full `keytool` command for you to run in your own terminal. Claude never runs it.**
 
 ```bash
 keytool -genkeypair \
   -alias taskmaster \
-  -keypass:env DROIDFORGE_KEYSTORE_PASSWORD \
-  -storepass:env DROIDFORGE_KEYSTORE_PASSWORD \
   -keystore taskmaster.jks \
   -keyalg RSA -keysize 2048 -validity 10000 \
   -dname "CN=JaneTechLabs, OU=Mobile, O=JaneTechLabs, L=New York, ST=New York, C=US"
 ```
 
-The password comes from the `DROIDFORGE_KEYSTORE_PASSWORD` environment variable, set in your own shell profile. DroidForge never asks for it or stores it.
+`keytool` asks you for a new keystore password. DroidForge never sees it, asks for it or stores it.
 
-After creation, verifies with `keytool -list -v` and shows the `local.properties` entries; `/droidforge:signing-config` generates the Gradle block.
+After creation, checks that the file exists and shows the `local.properties` entries; `/droidforge:signing-config` generates the Gradle block.
 
 **Example output:**
 ```
@@ -157,7 +155,7 @@ KEYSTORE CREATED: taskmaster.jks
 ⚠  Add *.jks to .gitignore — never commit keystores
 ⚠  Back up this file to secure cloud storage immediately
 ⚠  Losing this keystore = cannot update the app on Play Store
-✓  Keystore password taken from $DROIDFORGE_KEYSTORE_PASSWORD (not stored by DroidForge)
+⚠  Save the keystore password in a password manager (DroidForge never sees it)
 ✓  Validity: 10000 days (~27 years)
 ```
 

@@ -1,7 +1,7 @@
 ---
 description: Generate a new keystore for an Android app using your saved DroidForge conventions.
 argument-hint: "[AppName]"
-allowed-tools: Read, Write, Bash, AskUserQuestion
+allowed-tools: Read
 ---
 
 Generate a new keystore for an Android app following config-based conventions.
@@ -17,16 +17,12 @@ First, read `.claude-plugin-config.json` from the current directory.
 1. Ask for:
    - App name (used as keystore alias)
    - Derive alias as `[appname_lowercase]` (lowercase, no spaces or special characters)
-   - Check the password is available without printing it: `[ -n "$DROIDFORGE_KEYSTORE_PASSWORD" ] && echo set || echo missing`
-     - If missing: tell the user to `export DROIDFORGE_KEYSTORE_PASSWORD='...'` in their shell profile and restart Claude Code, or run the command below themselves in a terminal where it is set. Never ask for the password in chat.
 
-2. Build the keytool command and display it clearly to the user. DO NOT run it yet:
+2. Build the keytool command and show it to the user. Never run it yourself: it asks for a password, which belongs only in the user's own terminal.
 
 ```bash
 keytool -genkeypair \
   -alias [appname_lowercase] \
-  -keypass:env DROIDFORGE_KEYSTORE_PASSWORD \
-  -storepass:env DROIDFORGE_KEYSTORE_PASSWORD \
   -keystore [appname_lowercase].jks \
   -keyalg RSA \
   -keysize 2048 \
@@ -34,15 +30,12 @@ keytool -genkeypair \
   -dname "CN={config.android.keystore_cn}, OU=Mobile, O={config.android.keystore_cn}, L={config.developer.city}, ST={config.developer.city}, C={config.android.keystore_country_code}"
 ```
 
-3. Ask explicitly: "Run this keytool command now? (y/n)"
-   - If n: output the command for manual use and stop.
-   - If y: run the command using Bash tool.
+3. Tell the user to run it in their own terminal, from the project folder. `keytool` asks for a new keystore password there and does not show it while they type. Never ask for the password in chat. Wait until they say it is done.
 
-4. After running, verify the keystore was created successfully:
+4. Check that `[appname_lowercase].jks` exists in the project folder. If it does not, ask what `keytool` printed (without the password) and stop. To see the certificate details, the user can run this in their own terminal:
 ```bash
-keytool -list -v -keystore [appname_lowercase].jks -storepass:env DROIDFORGE_KEYSTORE_PASSWORD
+keytool -list -v -keystore [appname_lowercase].jks
 ```
-   Show the verification output. If the command fails, show the error and stop.
 
 5. Make sure keystores can never be committed. Append `*.jks` and `*.keystore` to the project's `.gitignore` if either line is absent (creates the file if missing):
 ```bash
@@ -68,6 +61,6 @@ KEY_PASSWORD=<your keystore password>
    ✓  *.jks and *.keystore are in .gitignore — never commit keystores
    ⚠  Back up this file to secure cloud storage immediately
    ⚠  Losing this keystore = cannot update the app on Play Store
-   ✓  Keystore password taken from $DROIDFORGE_KEYSTORE_PASSWORD (not stored by DroidForge)
+   ⚠  Save the keystore password in a password manager (DroidForge never sees it)
    ✓  Validity: 10000 days (~27 years)
    ```

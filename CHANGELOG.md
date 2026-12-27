@@ -23,6 +23,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - `/droidforge:version-bump` also handles a version kept in a properties file loaded with
   `rootProject.file(...)` (for example `config/version.properties` with `VERSION_CODE` and
   `VERSION_MAJOR/MINOR/PATCH`): it edits that file and leaves the build file alone
+- `/droidforge:keystore` and `/droidforge:new-app` give you the `keytool` command to run in your own
+  terminal, where you type the password. The keystore password variable is no longer used (#36)
+- Commands pre-approve only `Read`: Claude Code asks before shell commands and file writes, unless
+  your own settings allow them (#36)
 
 ### Fixed
 - Installed copies now get updates: `version` is no longer pinned in the manifests, so Claude Code

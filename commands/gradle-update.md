@@ -1,7 +1,7 @@
 ---
 description: Update dependencies in an Android project's Gradle version catalog (libs.versions.toml).
 argument-hint: "[all|kotlin|agp|compose|<library-name>]"
-allowed-tools: Read, Write, AskUserQuestion
+allowed-tools: Read
 ---
 
 Update dependencies in an Android project's Gradle version catalog (`gradle/libs.versions.toml`).

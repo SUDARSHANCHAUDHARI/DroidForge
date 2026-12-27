@@ -1,7 +1,7 @@
 ---
 description: One-time DroidForge setup — saves your Android developer conventions to .claude-plugin-config.json so all commands work without repeated questions.
 argument-hint: "[--update to overwrite existing config]"
-allowed-tools: Read, Write, AskUserQuestion
+allowed-tools: Read
 ---
 
 Run one-time setup for DroidForge. Saves your Android developer conventions to `.claude-plugin-config.json` so all commands work without asking for your details every time.
@@ -24,7 +24,7 @@ Run one-time setup for DroidForge. Saves your Android developer conventions to `
 
    **Android conventions**
    - "Package prefix — all your apps start with this:" (e.g. com.janecoder)
-   - Do NOT ask for the keystore password and never write it to any file. DroidForge reads it at signing time from the `DROIDFORGE_KEYSTORE_PASSWORD` environment variable. Tell the user to add `export DROIDFORGE_KEYSTORE_PASSWORD='...'` to their own shell profile (e.g. `~/.zshrc`) and restart Claude Code.
+   - Do NOT ask for the keystore password and never write it to any file. The user types it into `keytool` in their own terminal when they create a keystore.
 
    **GitHub Pages**
    - "Privacy policy URL pattern — press Enter for default:" show the default as `https://[github_username].github.io/{appname}-privacy-policy/` substituting their entered github_username. Accept Enter to confirm default.
@@ -68,7 +68,7 @@ DROIDFORGE SETUP COMPLETE
 Developer:      [name] ([company])
 GitHub:         [github_username]
 Package prefix: [package_prefix]
-Keystore pass:  not stored — read from $DROIDFORGE_KEYSTORE_PASSWORD
+Keystore pass:  not stored — you type it into keytool yourself
 Country:        [country] ([country_code])
 City:           [city]
 
