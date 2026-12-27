@@ -8,7 +8,7 @@
 > Automate every repetitive Android dev task — keystore creation, signing config, version bumping, Gradle version catalog management, new app scaffolding, and release checklists.
 
 **DroidForge** is a Claude Code plugin that encodes the entire Android release-preparation
-layer into repeatable commands, agents, skills, and hooks — built from managing 22+ Android
+layer into repeatable commands, agents and skills — built from managing 22+ Android
 apps in production under SudarshanTechLabs.
 
 ## Table of Contents
@@ -20,11 +20,11 @@ apps in production under SudarshanTechLabs.
 - [Commands](#commands)
 - [Agents](#agents)
 - [Skills](#skills)
-- [Hooks](#hooks)
 - [How It Works](#how-it-works)
 - [Plugin Structure](#plugin-structure)
 - [Troubleshooting](#troubleshooting)
 - [Documentation](#documentation)
+- [Contributing](#contributing)
 - [Requirements](#requirements)
 - [Privacy Policy](#privacy-policy)
 - [License](#license)
@@ -137,15 +137,6 @@ Loaded automatically by Claude when relevant context is detected:
 | `multi-app-structure` | Working across multiple apps or managing a portfolio |
 | `release-workflow` | Preparing a release or building a signed AAB |
 
-## Hooks
-
-Registered in `hooks/hooks.json`. Warnings only — never blocks the command.
-
-| Hook | When it fires |
-|---|---|
-| `hooks/pre-release-check.sh` | Before a Bash command containing `bundleRelease`, `assembleRelease` or `apksigner` — warns if versionCode is not above the last git tag's, signing config or keystore is missing, a keystore is tracked by git, or `*.jks` / `*.keystore` is not in `.gitignore` |
-| `post-version-bump` | Not active yet — `hooks/post-version-bump.md` describes it, but no script runs it |
-
 ## How It Works
 
 ```
@@ -176,9 +167,6 @@ DroidForge/
 ├── skills/                      # keystore-conventions, package-naming,
 │                                #   gradle-best-practices, multi-app-structure,
 │                                #   release-workflow
-├── hooks/                       # hooks.json + pre-release-check.sh
-├── scripts/portfolio_audit.py   # Read-only portfolio audit (stdlib Python)
-├── tests/                       # python3 -I -m unittest discover -s tests
 ├── README.md
 ├── DOCUMENTATION.md
 ├── CHANGELOG.md
@@ -196,6 +184,14 @@ DroidForge/
 ## Documentation
 
 For full details — all command examples, Gradle compatibility matrix, troubleshooting, and plugin architecture — see [DOCUMENTATION.md](DOCUMENTATION.md).
+
+## Contributing
+
+- Keep generated output, local machine state, secrets, `.env*` files and signing material out of git.
+- Stage files by explicit path.
+- Keep changes focused and follow the existing patterns.
+- Changes to the plugin manifests, the skills and the privacy policy reach users directly, so review
+  them with care.
 
 ## Requirements
 

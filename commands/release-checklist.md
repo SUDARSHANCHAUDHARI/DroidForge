@@ -18,6 +18,21 @@ Go through each section interactively. Present each item, wait for the user to c
 
 Read `app/build.gradle.kts` first to extract the current `versionCode` and `versionName` to display in the checklist.
 
+Then make these read-only checks and list any warnings before Section 1. They only warn; the user
+decides whether to go on.
+
+- `versionCode` or `versionName` is missing from the build file
+- `versionCode` is not greater than the one in the same file at the last git tag
+  (`git describe --tags --abbrev=0`, then `git show <tag>:app/build.gradle.kts`). Skip this when
+  there is no tag or the number is not a literal. Fix with `/droidforge:version-bump`.
+- the build file has no `signingConfigs` block (fix with `/droidforge:signing-config`)
+- the keystore named by `KEYSTORE_PATH` in `local.properties` exists neither at that path nor under
+  `app/`. Grep for the `KEYSTORE_PATH` line only; never read the rest of that file, it holds
+  passwords.
+- git tracks a `*.jks` or `*.keystore` file (`git ls-files`): untrack it with `git rm --cached`, and
+  treat the key as exposed if it was pushed
+- `*.jks` or `*.keystore` is not in `.gitignore`
+
 ---
 
 ### Section 1 — Build
