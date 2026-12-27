@@ -8,6 +8,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Removed
+- The pre-release hook, the audit script and its tests, so the plugin ships no executable code, as
+  the Claude plugin directory requires. Nothing is checked automatically before a build any more:
+  `/droidforge:release-checklist` (also run by `/droidforge:ship`) now makes the hook's checks, and
+  Claude makes the `/droidforge:portfolio-audit` checks itself by reading the files
+
 ### Added
 - Plugin icon for the Claude plugin directory
 - `/droidforge:portfolio-audit` — read-only audit of every Android app under a folder: versionName

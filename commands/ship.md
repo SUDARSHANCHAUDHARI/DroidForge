@@ -15,8 +15,7 @@ First, read `.claude-plugin-config.json` from the current directory.
 
 ## Steps
 
-1. **Pre-flight (read only).** Run
-   `python3 -I "${CLAUDE_PLUGIN_ROOT}/scripts/portfolio_audit.py" .` on the current repo and show
+1. **Pre-flight (read only).** Follow `/droidforge:portfolio-audit` for the current repo and show
    its row. Stop and report if it lists signing files tracked by git, a password in the build file,
    or a release build without a signingConfig: shipping with those is not safe. Otherwise also
    stop if `git status` shows uncommitted changes, and ask whether to continue.

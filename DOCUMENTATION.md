@@ -17,11 +17,10 @@ This document covers everything needed to use DroidForge effectively. See [READM
    - [/droidforge:release-checklist](#droidforgerelease-checklist)
 3. [Agents](#agents)
 4. [Skills](#skills)
-5. [Hooks](#hooks)
-6. [Gradle Compatibility Matrix](#gradle-compatibility-matrix)
-7. [Config File Reference](#config-file-reference)
-8. [Troubleshooting](#troubleshooting)
-9. [Plugin Architecture](#plugin-architecture)
+5. [Gradle Compatibility Matrix](#gradle-compatibility-matrix)
+6. [Config File Reference](#config-file-reference)
+7. [Troubleshooting](#troubleshooting)
+8. [Plugin Architecture](#plugin-architecture)
 
 ---
 
@@ -384,42 +383,6 @@ Skills are loaded automatically by Claude when relevant context is detected.
 
 ---
 
-## Hooks
-
-### pre-release-check (PreToolUse)
-
-Script: `hooks/pre-release-check.sh`, registered in `hooks/hooks.json`. Fires before any Bash call containing `bundleRelease`, `assembleRelease` or `apksigner`. Checks:
-- `versionCode` and `versionName` are present in `app/build.gradle.kts` (or `app/build.gradle`)
-- `versionCode` is greater than the one at the last git tag (skipped if there is no tag)
-- `signingConfigs` block exists
-- Keystore file referenced by `KEYSTORE_PATH` in `local.properties` exists on disk (only that line is read — never the passwords)
-- No `*.jks` / `*.keystore` file is tracked by git
-- `*.jks` and `*.keystore` are in `.gitignore`
-
-Warnings only — always exits 0, never blocks the build.
-
-**Example warning:**
-```
-DroidForge pre-release check:
-  - Keystore file not found: taskmaster.jks. Run /droidforge:keystore to generate it.
-```
-
-### post-version-bump (PostToolUse) — not active yet
-
-Described in `hooks/post-version-bump.md`; no script implements it yet, so it does not fire. Intended behaviour: fires after any Write call to `build.gradle.kts` that changes `versionCode` or `versionName`. Reminds the user to update `CHANGELOG.md` and create a git tag.
-
-**Example reminder:**
-```
-DroidForge: Version updated in build.gradle.kts
-
-Suggested next steps:
-  1. Update CHANGELOG.md with changes in this version
-  2. Create a git tag:  git tag -a v1.2.4 -m "Release 1.2.4"
-  3. Run the release checklist:  /droidforge:release-checklist
-```
-
----
-
 ## Gradle Compatibility Matrix
 
 Use this table when updating AGP, Kotlin, or Gradle wrapper versions.
@@ -580,7 +543,7 @@ Update `gradle/wrapper/gradle-wrapper.properties` to a Gradle version compatible
 ```
 droidforge/
 ├── .claude-plugin/
-│   ├── plugin.json              # Plugin manifest, commands, agents, skills, hooks
+│   ├── plugin.json              # Plugin manifest
 │   └── marketplace.json         # Marketplace listing metadata
 ├── commands/
 │   ├── setup.md                 # /droidforge:setup
@@ -589,7 +552,9 @@ droidforge/
 │   ├── signing-config.md        # /droidforge:signing-config
 │   ├── version-bump.md          # /droidforge:version-bump
 │   ├── gradle-update.md         # /droidforge:gradle-update
-│   └── release-checklist.md     # /droidforge:release-checklist
+│   ├── release-checklist.md     # /droidforge:release-checklist
+│   ├── portfolio-audit.md       # /droidforge:portfolio-audit
+│   └── ship.md                  # /droidforge:ship
 ├── agents/
 │   ├── setup-agent.md           # Scaffolds complete Android projects
 │   ├── gradle-agent.md          # Gradle/version catalog expert
@@ -600,10 +565,6 @@ droidforge/
 │   ├── gradle-best-practices/   # Kotlin DSL, version catalog, Compose setup
 │   ├── multi-app-structure/     # Portfolio management, repo strategy
 │   └── release-workflow/        # End-to-end release process
-├── hooks/
-│   ├── hooks.json               # Hook registration (auto-loaded by Claude Code)
-│   ├── pre-release-check.sh     # PreToolUse — warns before release builds
-│   └── post-version-bump.md     # PostToolUse — described only, not active yet
 ├── CHANGELOG.md
 ├── DOCUMENTATION.md             # This file
 ├── LICENSE
@@ -615,4 +576,3 @@ droidforge/
 - **Commands** (`commands/*.md`) — define the user-facing workflow step by step. They load config, ask questions, and execute tasks directly or by invoking agents.
 - **Agents** (`agents/*.md`) — autonomous specialists triggered automatically by context or explicitly invoked by the user. Each agent has a focused responsibility.
 - **Skills** (`skills/*/SKILL.md`) — reference knowledge loaded automatically by Claude when the context matches. They carry the detailed rules and tables that commands and agents rely on, without bloating the command files themselves.
-- **Hooks** (`hooks/hooks.json` + scripts) — event-driven checks that fire automatically on specific tool calls. They add passive safety without requiring user action.
