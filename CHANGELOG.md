@@ -9,6 +9,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [Unreleased]
 
 ### Added
+- Plugin icon (`.claude-plugin/icon.png`) for the Claude plugin directory
 - `/droidforge:portfolio-audit` — read-only audit of every Android app under a folder: versionName
   and versionCode (including the `config/version.properties` convention), min/target/compile SDK
   (including version-catalog references), AGP and Kotlin, release signing, R8, signing files tracked
