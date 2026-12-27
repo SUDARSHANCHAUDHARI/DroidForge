@@ -14,7 +14,7 @@ trigger: when creating a keystore, configuring signing, or scaffolding a new And
 | Key size    | 2048 bits                                   |
 | Validity    | 10000 days (~27 years)                      |
 | Key alias   | [appname_lowercase] (e.g. taskmaster)       |
-| Key pass    | env var `DROIDFORGE_KEYSTORE_PASSWORD` (never stored by DroidForge) |
+| Key pass    | typed by the user in their own terminal     |
 | Store pass  | same as key pass (consistent for simplicity)|
 | CN          | `{config.android.keystore_cn}`              |
 | OU          | Mobile                                      |
@@ -31,11 +31,11 @@ Example: app "TaskMaster" → `taskmaster.jks`, alias `taskmaster`
 
 ### Standard keytool command
 
+The user runs this in their own terminal; `keytool` asks for the password there. Never run it for them and never ask for the password in chat.
+
 ```bash
 keytool -genkeypair \
   -alias [appname_lowercase] \
-  -keypass:env DROIDFORGE_KEYSTORE_PASSWORD \
-  -storepass:env DROIDFORGE_KEYSTORE_PASSWORD \
   -keystore [appname_lowercase].jks \
   -keyalg RSA \
   -keysize 2048 \
@@ -64,6 +64,8 @@ Google Play App Signing adds a second layer of protection:
 
 ### Verification after creation
 
+Also run by the user, because it asks for the password:
+
 ```bash
-keytool -list -v -keystore [appname_lowercase].jks -storepass:env DROIDFORGE_KEYSTORE_PASSWORD
+keytool -list -v -keystore [appname_lowercase].jks
 ```

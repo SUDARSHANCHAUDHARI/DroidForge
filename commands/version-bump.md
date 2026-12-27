@@ -1,7 +1,7 @@
 ---
 description: Bump versionCode and versionName in an Android app's build.gradle.kts.
 argument-hint: "[patch|minor|major]"
-allowed-tools: Read, Write, Bash, AskUserQuestion
+allowed-tools: Read
 ---
 
 Bump the `versionCode` and `versionName` in an Android app's `build.gradle.kts`.

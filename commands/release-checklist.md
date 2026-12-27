@@ -1,7 +1,7 @@
 ---
 description: Run a pre-release checklist before submitting an Android app to Google Play.
 argument-hint: "[AppName]"
-allowed-tools: Read, Bash, AskUserQuestion
+allowed-tools: Read
 ---
 
 Run a pre-release checklist before submitting an Android app to Google Play.

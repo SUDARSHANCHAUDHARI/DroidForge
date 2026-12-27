@@ -1,7 +1,7 @@
 ---
 description: Take one Android app from code to a signed release bundle — version bump, pre-release checklist, build, and a final summary. Stops for your go at each step and never uploads.
 argument-hint: "[patch|minor|major]"
-allowed-tools: Read, Write, Bash, AskUserQuestion
+allowed-tools: Read
 ---
 
 Ship one Android app: chain the existing DroidForge steps in order, with a stop for the user's go

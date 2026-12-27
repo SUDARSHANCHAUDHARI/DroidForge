@@ -1,7 +1,7 @@
 ---
 description: Generate the signing configuration block for an Android app's build.gradle.kts.
 argument-hint: "[AppName]"
-allowed-tools: Read, Write, AskUserQuestion
+allowed-tools: Read
 ---
 
 Generate the signing configuration block for an Android app's `build.gradle.kts`.

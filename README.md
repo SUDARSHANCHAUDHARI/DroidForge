@@ -48,7 +48,7 @@ The plugin manages 22+ Android apps in production under SudarshanTechLabs.
 
 1. Run `/droidforge:setup` once — saves your developer conventions locally per project
 2. Scaffold a complete new Android app with correct package names, signing config, and version catalog
-3. Generate keystores with consistent conventions — shows the `keytool` command, asks before running
+3. Generate keystores with consistent conventions — gives you the `keytool` command to run yourself
 4. Bump `versionCode` and `versionName` with semver (patch / minor / major)
 5. Update `libs.versions.toml` with compatibility checks (AGP ↔ Gradle ↔ Kotlin ↔ Compose)
 6. Run an interactive pre-submission checklist before every Play Store release
@@ -81,7 +81,7 @@ saved config automatically — no repeated questions, no hardcoded values.
 ```
 /droidforge:setup
 ```
-Saves your developer name, package prefix, and GitHub info to `.claude-plugin-config.json` (auto-added to `.gitignore`). The keystore password is never stored: set `DROIDFORGE_KEYSTORE_PASSWORD` in your shell profile.
+Saves your developer name, package prefix, and GitHub info to `.claude-plugin-config.json` (auto-added to `.gitignore`). The keystore password is never stored or asked for.
 
 **2. Scaffold a new app**
 ```
@@ -93,7 +93,7 @@ Generates `app/build.gradle.kts`, `gradle/libs.versions.toml`, `AndroidManifest.
 ```
 /droidforge:keystore MyApp
 ```
-Shows the full `keytool` command, asks for confirmation, then runs it and outputs the signing config block.
+Shows the full `keytool` command. You run it in your own terminal and type the password there; then it checks the file and shows the `local.properties` entries.
 
 **4. Before submitting to Play Store**
 ```
@@ -107,7 +107,7 @@ Interactive section-by-section checklist covering build, testing, Play Console, 
 |---|---|
 | `/droidforge:setup` | One-time setup — saves your Android developer conventions |
 | `/droidforge:new-app` | Scaffold a complete new Android app with all files |
-| `/droidforge:keystore` | Generate a keystore (shows keytool command, asks first) |
+| `/droidforge:keystore` | Generate a keystore (you run the keytool command it shows) |
 | `/droidforge:signing-config` | Write signing config for build.gradle.kts |
 | `/droidforge:version-bump` | Bump versionCode and versionName (patch / minor / major) |
 | `/droidforge:gradle-update` | Update version catalog with compatibility checks |

@@ -1,7 +1,7 @@
 ---
 description: Read-only audit of every Android app under a folder — versions, SDK levels, release signing, R8, signing files in git, git state.
 argument-hint: "[folder] [--min-target N]"
-allowed-tools: Read, Bash
+allowed-tools: Read
 ---
 
 Audit every Android app under a folder in one pass. This changes nothing: it reads build files and

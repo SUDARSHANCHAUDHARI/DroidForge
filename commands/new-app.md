@@ -1,7 +1,7 @@
 ---
 description: Scaffold a complete new Android app following your saved DroidForge conventions.
 argument-hint: "[AppName]"
-allowed-tools: Read, Write, Bash, AskUserQuestion
+allowed-tools: Read
 ---
 
 Scaffold a complete new Android app following config-based conventions.
@@ -28,13 +28,11 @@ First, read `.claude-plugin-config.json` from the current directory.
    - Example: "Task Master" → `{config.android.package_prefix}.taskmaster`
    - Show the derived package name and ask user to confirm or override
 
-3. Build the keytool command (show to user, do NOT run it yet):
+3. Build the keytool command and show it to the user. Never run it yourself: it asks for a password, which belongs only in the user's own terminal.
 
 ```bash
 keytool -genkeypair \
   -alias [appname_lowercase] \
-  -keypass:env DROIDFORGE_KEYSTORE_PASSWORD \
-  -storepass:env DROIDFORGE_KEYSTORE_PASSWORD \
   -keystore [appname_lowercase].jks \
   -keyalg RSA \
   -keysize 2048 \
@@ -42,11 +40,7 @@ keytool -genkeypair \
   -dname "CN={config.android.keystore_cn}, OU=Mobile, O={config.android.keystore_cn}, L={config.developer.city}, ST={config.developer.city}, C={config.android.keystore_country_code}"
 ```
 
-   Ask: "Run keystore generation now? (y/n)"
-   - If y: run the command using Bash tool, then verify with:
-     `keytool -list -v -keystore [appname_lowercase].jks -storepass:env DROIDFORGE_KEYSTORE_PASSWORD`
-   - If `DROIDFORGE_KEYSTORE_PASSWORD` is not set (`[ -n "$DROIDFORGE_KEYSTORE_PASSWORD" ] && echo set || echo missing`), do not run it; tell the user to export it in their shell profile. Never ask for the password in chat.
-   - If n: remind user to run it manually before building a release
+   Tell the user to run it in their own terminal, from the project folder, now or before the first release build. `keytool` asks for a new keystore password there. Never ask for the password in chat. Continue with step 4 either way.
 
 4. Generate the following files (write them to disk):
 
