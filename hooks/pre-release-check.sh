@@ -68,8 +68,8 @@ if $in_git; then
   [ -n "$tracked" ] && warn "Keystore tracked by git: $tracked. Untrack it with git rm --cached; treat the key as exposed if it was pushed."
 fi
 
-for pat in jks keystore; do
-  grep -Eqs "^[[:space:]]*(/|\*\*/)?\*\.$pat[[:space:]]*\$" .gitignore || warn "*.$pat is not in .gitignore. Add it so keystores are never committed."
+for ext in jks keystore; do
+  grep -Eqs "^[[:space:]]*(/|\*\*/)?\*\.$ext[[:space:]]*\$" .gitignore || warn "*.$ext is not in .gitignore. Add it so keystores are never committed."
 done
 
 [ ${#warnings[@]} -eq 0 ] && exit 0
