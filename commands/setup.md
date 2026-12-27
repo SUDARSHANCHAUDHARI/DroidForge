@@ -50,7 +50,6 @@ Run one-time setup for DroidForge. Saves your Android developer conventions to `
   "github_pages": {
     "privacy_policy_pattern": "https://[github_username].github.io/{appname}-privacy-policy/"
   },
-  "plugin_version": "1.0.0",
   "configured_at": "[today's date in YYYY-MM-DD format]"
 }
 ```
