@@ -1,7 +1,6 @@
 ---
 name: release-workflow
-description: End-to-end Android app release workflow for solo developers — pre-release steps, build commands, ADB install testing, Play Console submission, post-release git tagging, and staged rollout strategy.
-trigger: when preparing a release, building a signed AAB, or submitting to Play Store
+description: End-to-end Android app release workflow for solo developers — pre-release steps, build commands, ADB install testing, Play Console submission, post-release git tagging, and staged rollout strategy. Use when preparing a release, building a signed AAB, or submitting to Play Store.
 ---
 
 ## Solo Developer Android Release Workflow

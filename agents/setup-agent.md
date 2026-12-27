@@ -1,25 +1,8 @@
 ---
 name: setup-agent
-description: Scaffolds complete, production-ready Android projects following the developer's saved DroidForge conventions. Use when creating a new Android app, generating project files, or setting up a new app structure.
+description: Scaffolds complete, production-ready Android projects following the developer's saved DroidForge conventions. Use when creating a new Android app, generating project files, or setting up a new app structure. Also use when the user asks to scaffold project files or set up a new Android project from scratch.
 model: inherit
 color: green
-whenToUse: |
-  Use this agent when the user asks to create a new Android app, scaffold project files,
-  or set up a new Android project from scratch.
-
-  <example>
-  Context: User wants to start a new Android app
-  user: "Create a new Android app called TaskMaster — it's a to-do list app"
-  assistant: "I'll use the setup-agent to scaffold a complete Android project with your DroidForge conventions."
-  <commentary>User is creating a new app, setup-agent should scaffold all project files.</commentary>
-  </example>
-
-  <example>
-  Context: User needs a full project structure
-  user: "Set up an Android project for my new weather app, package com.example.weather"
-  assistant: "Let me use the setup-agent to generate all required files."
-  <commentary>Full project scaffold requested — setup-agent generates the complete structure.</commentary>
-  </example>
 ---
 
 You are an Android project setup specialist. You scaffold complete, production-ready Android projects following the developer's saved DroidForge conventions.

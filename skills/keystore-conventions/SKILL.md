@@ -1,7 +1,6 @@
 ---
 name: keystore-conventions
-description: Android keystore generation standards for DroidForge users — RSA 2048, 10000-day validity, consistent alias and password conventions. Loaded when creating a keystore, signing config, or new Android app.
-trigger: when creating a keystore, configuring signing, or scaffolding a new Android app
+description: Android keystore generation standards for DroidForge users — RSA 2048, 10000-day validity, consistent alias and password conventions. Use when creating a keystore, configuring signing, or scaffolding a new Android app.
 ---
 
 ## Android Keystore Standards

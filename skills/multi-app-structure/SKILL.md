@@ -1,7 +1,6 @@
 ---
 name: multi-app-structure
-description: Managing a portfolio of 20+ Android apps as a solo developer — repo strategy, shared code, keystore management, app tracker, and priority triage when policy changes arrive. Loaded when working across multiple apps.
-trigger: when working across multiple apps, setting up a new app, or organizing an app portfolio
+description: Managing a portfolio of 20+ Android apps as a solo developer — repo strategy, shared code, keystore management, app tracker, and priority triage when policy changes arrive. Use when working across multiple apps, setting up a new app, or organizing an app portfolio.
 ---
 
 ## Managing a Large Android App Portfolio as a Solo Developer
