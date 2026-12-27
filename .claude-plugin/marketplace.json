@@ -17,7 +17,6 @@
       },
       "homepage": "https://github.com/SUDARSHANCHAUDHARI/DroidForge",
       "repository": "https://github.com/SUDARSHANCHAUDHARI/DroidForge",
-      "privacy_policy": "https://sudarshanchaudhari.github.io/droidforge-claude-plugin-privacy-policy/",
       "license": "MIT",
       "keywords": ["android", "kotlin", "gradle", "keystore", "solo-dev", "mobile", "google-play", "jetpack-compose", "version-management"]
     }

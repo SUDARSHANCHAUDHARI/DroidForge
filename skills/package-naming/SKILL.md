@@ -1,7 +1,6 @@
 ---
 name: package-naming
-description: Android package naming conventions for DroidForge users — format rules, portfolio consistency, privacy policy URL patterns, and GitHub repo naming. Loaded when creating a new app or setting up package names.
-trigger: when creating a new app, setting up a package name, or organizing an app portfolio
+description: Android package naming conventions for DroidForge users — format rules, portfolio consistency, privacy policy URL patterns, and GitHub repo naming. Use when creating a new app, setting up a package name, or organizing an app portfolio.
 ---
 
 ## Android Package Naming Convention

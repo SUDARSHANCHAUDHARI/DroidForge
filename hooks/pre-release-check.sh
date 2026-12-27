@@ -18,7 +18,7 @@ fi
 start='(^|[;&|(][[:space:]]*)([^[:space:];&|]*/)?'
 printf '%s' "$cmd" | grep -Eq "${start}gradlew?[[:space:]][^;&|]*(bundle|assemble)[A-Za-z0-9]*Release|${start}(apksigner|jarsigner)([[:space:]]|\$)" || exit 0
 
-root=${CLAUDE_PROJECT_DIR:-$PWD}
+root=${CLAUDE_PROJECT_DIR:-$(pwd)}
 cd "$root" 2>/dev/null || exit 0
 
 warnings=()

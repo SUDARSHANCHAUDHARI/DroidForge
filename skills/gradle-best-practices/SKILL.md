@@ -1,7 +1,6 @@
 ---
 name: gradle-best-practices
-description: Gradle Kotlin DSL and version catalog best practices for Android projects in 2025-2026 — covers TOML version catalog, Kotlin 2.0+ Compose setup, SDK targets, ProGuard, and AGP compatibility. Loaded when editing Gradle files.
-trigger: when editing build.gradle.kts, libs.versions.toml, or any Gradle settings files
+description: Gradle Kotlin DSL and version catalog best practices for Android projects in 2025-2026 — covers TOML version catalog, Kotlin 2.0+ Compose setup, SDK targets, ProGuard, and AGP compatibility. Use when editing build.gradle.kts, libs.versions.toml, or any Gradle settings files.
 ---
 
 ## Gradle Best Practices for Android (2025–2026)
