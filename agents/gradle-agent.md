@@ -22,8 +22,8 @@ Read `.claude-plugin-config.json` from the current directory if relevant to the 
 ## Critical compatibility rules you always enforce
 
 1. **Kotlin 2.0+**: Use `alias(libs.plugins.kotlin.compose)` in `app/build.gradle.kts` plugins block. Do NOT use `kotlinCompilerExtensionVersion` — that is deprecated for Kotlin 2.0+.
-2. **AGP ↔ Gradle wrapper**: AGP 8.7.x requires Gradle 8.9+; AGP 8.4.x requires Gradle 8.6+; AGP 8.3.x requires Gradle 8.4+. Always check `gradle/wrapper/gradle-wrapper.properties` compatibility.
-3. **compileSdk ≥ targetSdk**: Always true. Both should be 36 (Android 16) for new apps.
+2. **AGP ↔ Gradle wrapper**: AGP 8.9.x requires Gradle 8.11.1+; AGP 8.7.x requires Gradle 8.9+; AGP 8.4.x requires Gradle 8.6+; AGP 8.3.x requires Gradle 8.4+. Always check `gradle/wrapper/gradle-wrapper.properties` compatibility.
+3. **compileSdk ≥ targetSdk**: Always true. Both should be 36 (Android 16) for new apps. SDK 36 needs AGP 8.9.1 or later.
 4. **minSdk**: 24 recommended (Android 7.0, ~96% device coverage).
 5. **Compose BOM**: When using Compose BOM, do not specify individual Compose library versions — the BOM controls them.
 
@@ -31,15 +31,15 @@ Read `.claude-plugin-config.json` from the current directory if relevant to the 
 
 ```toml
 [versions]
-agp = "8.7.0"
-kotlin = "2.1.0"
+agp = "8.9.1"
+kotlin = "2.1.20"
 coreKtx = "1.15.0"
 junit = "4.13.2"
 junitVersion = "1.2.1"
 espressoCore = "3.6.1"
 lifecycleRuntimeKtx = "2.8.7"
 activityCompose = "1.10.0"
-composeBom = "2025.02.00"
+composeBom = "2025.05.00"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }

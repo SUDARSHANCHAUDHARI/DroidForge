@@ -15,6 +15,8 @@ This document covers everything needed to use DroidForge effectively. See [READM
    - [/droidforge:version-bump](#droidforgeversion-bump)
    - [/droidforge:gradle-update](#droidforgegradle-update)
    - [/droidforge:release-checklist](#droidforgerelease-checklist)
+   - [/droidforge:portfolio-audit](#droidforgeportfolio-audit)
+   - [/droidforge:ship](#droidforgeship)
 3. [Agents](#agents)
 4. [Skills](#skills)
 5. [Gradle Compatibility Matrix](#gradle-compatibility-matrix)
@@ -109,7 +111,7 @@ NEW APP SCAFFOLDED
 App name:       TaskMaster
 Package:        com.janecoder.taskmaster
 Min SDK:        24
-Target SDK:     35
+Target SDK:     36
 Keystore:       taskmaster.jks (alias: taskmaster)
 Privacy policy: https://janecoder.github.io/taskmaster-privacy-policy/
 
@@ -261,20 +263,20 @@ Shows a full diff before writing. Does not modify files until confirmed.
 ```
 DEPENDENCY UPDATES
 ──────────────────
-agp:                8.4.0  → 8.7.0
-kotlin:             2.0.0  → 2.1.0
+agp:                8.4.0  → 8.9.1
+kotlin:             2.0.0  → 2.1.20
 coreKtx:            1.13.1 → 1.15.0
 lifecycleRuntimeKtx: 2.8.2 → 2.8.7
 activityCompose:    1.9.0  → 1.10.0
-composeBom:         2024.06.00 → 2025.02.00
+composeBom:         2024.06.00 → 2025.05.00
 
 NO CHANGE:
 junit:              4.13.2 (already current)
 espressoCore:       3.6.1  (already current)
 
 COMPATIBILITY NOTES:
-- AGP 8.7.0 requires Gradle wrapper 8.9+ — update gradle-wrapper.properties
-- Kotlin 2.1.0: continue using alias(libs.plugins.kotlin.compose) ✓
+- AGP 8.9.1 requires Gradle wrapper 8.11.1+ — update gradle-wrapper.properties
+- Kotlin 2.1.20: continue using alias(libs.plugins.kotlin.compose) ✓
 
 Proceed with these updates? (y/n)
 
@@ -282,7 +284,7 @@ GRADLE UPDATE COMPLETE
 ──────────────────────
 ✓  libs.versions.toml updated
 →  Run ./gradlew sync to apply changes
-→  Update gradle/wrapper/gradle-wrapper.properties to distributionUrl with Gradle 8.9+
+→  Update gradle/wrapper/gradle-wrapper.properties to distributionUrl with Gradle 8.11.1+
 ```
 
 ---
@@ -338,6 +340,37 @@ RELEASE CHECKLIST COMPLETE
 
 ---
 
+### /droidforge:portfolio-audit
+
+Read-only audit of every Android app under a folder. It changes nothing.
+
+**Arguments:** `[folder] [--min-target N]`. The folder defaults to the current directory. Without `--min-target`, targetSdk values are reported but not flagged.
+
+**What it shows:**
+- One table: version, min/target/compile SDK, AGP, Kotlin, release signing, R8, git state, number of issues
+- The issues per app: a password written in the build file, signing files tracked by git, no release signing, R8 off, targetSdk missing or below your floor, versionCode not found, not a git repository
+- What to fix first, and which DroidForge command helps
+
+A password found in a build file is reported by location only. Its value is never shown.
+
+---
+
+### /droidforge:ship
+
+Takes one app from code to a signed release bundle, and stops for your go between steps.
+
+**Arguments:** `[patch|minor|major]`
+
+1. Pre-flight check of the current repo, using `/droidforge:portfolio-audit`
+2. Version bump, using `/droidforge:version-bump`
+3. Checklist, using `/droidforge:release-checklist`
+4. Build with `./gradlew bundleRelease`
+5. Summary with the bundle path and size, and the steps left to do by hand
+
+It never commits, tags, pushes or uploads.
+
+---
+
 ## Agents
 
 ### setup-agent
@@ -389,18 +422,23 @@ Use this table when updating AGP, Kotlin, or Gradle wrapper versions.
 
 ### AGP ↔ Gradle Wrapper
 
-| AGP Version | Min Gradle Version | Recommended |
-|---|---|---|
-| 8.7.x | 8.9+ | 8.10 |
-| 8.6.x | 8.7+ | 8.8 |
-| 8.5.x | 8.7+ | 8.7 |
-| 8.4.x | 8.6+ | 8.6 |
-| 8.3.x | 8.4+ | 8.5 |
-| 8.2.x | 8.2+ | 8.3 |
+| AGP Version | Min Gradle Version |
+|---|---|
+| 8.11.x to 8.13.x | 8.13 |
+| 8.9.x, 8.10.x | 8.11.1 |
+| 8.8.x | 8.10.2 |
+| 8.7.x | 8.9 |
+| 8.6.x | 8.7 |
+| 8.5.x | 8.7 |
+| 8.4.x | 8.6 |
+| 8.3.x | 8.4 |
+| 8.2.x | 8.2 |
+
+For AGP 9 and later, see the [official AGP table](https://developer.android.com/build/releases/about-agp).
 
 Update `gradle/wrapper/gradle-wrapper.properties`:
 ```properties
-distributionUrl=https\://services.gradle.org/distributions/gradle-8.10-bin.zip
+distributionUrl=https\://services.gradle.org/distributions/gradle-8.11.1-bin.zip
 ```
 
 ### Kotlin ↔ Compose Compiler
@@ -429,17 +467,17 @@ plugins {
 
 | Field | Recommended | Notes |
 |---|---|---|
-| `compileSdk` | 36 | Must be ≥ targetSdk |
+| `compileSdk` | 36 | Must be ≥ targetSdk. SDK 36 needs AGP 8.9.1 or later |
 | `targetSdk` | 36 | Android 16. Must meet Play's current target API requirement |
 | `minSdk` | 24 | Android 7.0 — ~96% device coverage |
 
-### Current Stable Versions (April 2026)
+### Versions used by /droidforge:new-app
 
 | Dependency | Version |
 |---|---|
-| AGP | 8.7.0 |
-| Kotlin | 2.1.0 |
-| Compose BOM | 2025.02.00 |
+| AGP | 8.9.1 |
+| Kotlin | 2.1.20 |
+| Compose BOM | 2025.05.00 |
 | Core KTX | 1.15.0 |
 | Lifecycle Runtime KTX | 2.8.7 |
 | Activity Compose | 1.10.0 |

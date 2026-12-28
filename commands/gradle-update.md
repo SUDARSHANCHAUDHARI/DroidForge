@@ -33,9 +33,15 @@ First, read `.claude-plugin-config.json` from the current directory.
    - Kotlin version must be compatible with the AGP version
    - Kotlin 2.0+ requires `kotlin-compose` compiler plugin (not `kotlinCompilerExtensionVersion`)
    - AGP version determines the minimum required Gradle wrapper version:
+     - AGP 8.11.x to 8.13.x → Gradle 8.13+
+     - AGP 8.9.x and 8.10.x → Gradle 8.11.1+
+     - AGP 8.8.x → Gradle 8.10.2+
+     - AGP 8.7.x → Gradle 8.9+
+     - AGP 8.5.x and 8.6.x → Gradle 8.7+
      - AGP 8.4.x → Gradle 8.6+
      - AGP 8.3.x → Gradle 8.4+
    - `compileSdk` must be ≥ `targetSdk`
+   - `compileSdk` 36 needs AGP 8.9.1 or later
    - `targetSdk` for new Play Store submissions should be the latest stable API level (36, Android 16)
 
 5. Generate the updated version entries. Do NOT write to disk yet.

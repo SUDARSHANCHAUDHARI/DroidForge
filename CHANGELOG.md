@@ -6,7 +6,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
-## [Unreleased]
+## [1.0.8] — 2026-12-28
+
+### Fixed
+- `/droidforge:new-app` and `setup-agent` use Android Gradle Plugin 8.9.1, the lowest version that
+  supports SDK 36. They used 8.9.0 (#45)
+- `gradle-agent` uses the same versions as `/droidforge:new-app`, and the Gradle compatibility tables
+  go up to AGP 8.13 (#45)
+- `DOCUMENTATION.md` covers `/droidforge:portfolio-audit` and `/droidforge:ship`, and shows target
+  SDK 36 (#45)
+- The README states the privacy facts directly instead of linking to a page that does not exist (#45)
+
+## [1.0.1] to [1.0.7] — 2026-11-20 to 2026-12-28
 
 ### Removed
 - The pre-release hook, the audit script and its tests, so the plugin ships no executable code, as
@@ -23,7 +34,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   flags apps below a target SDK floor; none is assumed
 - `/droidforge:ship` — pre-flight audit, version bump, release checklist and `bundleRelease` in one
   flow with a stop for the user's go at each step; never commits, tags, pushes or uploads
-- `scripts/portfolio_audit.py` and `tests/` — stdlib Python, 9 unit tests
 
 ### Changed
 - `/droidforge:version-bump` also handles a version kept in a properties file loaded with
@@ -38,8 +48,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - `plugin.json` has a `version` again, and it matches the GitHub release. Installed copies update when
   that number goes up, so every release must raise it (#43)
 - Claude plugin directory findings: skills and agents use only supported frontmatter keys, with the
-  trigger wording moved into `description`; `privacy_policy` is out of both manifests (the link stays
-  in the README); the pre-release hook asks the shell for the project folder
+  trigger wording moved into `description`; `privacy_policy` is out of both manifests
 
 ## [1.0.0] — 2026-04-06
 
