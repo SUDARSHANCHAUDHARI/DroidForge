@@ -1,6 +1,6 @@
 {
   "name": "droidforge",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "description": "Automate every repetitive Android dev task — keystore creation, signing config, version bumping, Gradle version catalog management, new app scaffolding, and release checklists.",
   "author": {
     "name": "SUDARSHANCHAUDHARI",

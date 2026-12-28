@@ -132,7 +132,7 @@ dependencies {
 **gradle/libs.versions.toml** — use current stable versions as of 2025:
 ```toml
 [versions]
-agp = "8.9.0"
+agp = "8.9.1"
 kotlin = "2.1.20"
 coreKtx = "1.15.0"
 junit = "4.13.2"

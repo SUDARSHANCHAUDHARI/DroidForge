@@ -91,6 +91,11 @@ Both `isMinifyEnabled` and `isShrinkResources` must be `true` for release. This 
 
 | AGP version | Min Gradle version |
 |-------------|--------------------|
+| 8.11.x to 8.13.x | 8.13+         |
+| 8.9.x, 8.10.x | 8.11.1+          |
+| 8.8.x       | 8.10.2+            |
+| 8.7.x       | 8.9+               |
+| 8.6.x       | 8.7+               |
 | 8.5.x       | 8.7+               |
 | 8.4.x       | 8.6+               |
 | 8.3.x       | 8.4+               |

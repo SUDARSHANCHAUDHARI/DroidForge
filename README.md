@@ -201,7 +201,8 @@ For full details — all command examples, Gradle compatibility matrix, troubles
 
 ## Privacy Policy
 
-[View Privacy Policy](https://sudarshanchaudhari.github.io/droidforge-claude-plugin-privacy-policy/)
+DroidForge has no server and sends no data to its author. Your settings are saved only in
+`.claude-plugin-config.json` in your own project.
 
 ## License
 
