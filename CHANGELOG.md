@@ -35,8 +35,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   your own settings allow them (#36)
 
 ### Fixed
-- Installed copies now get updates: `version` is no longer pinned in the manifests, so Claude Code
-  treats every commit on `main` as a new version (#32)
+- `plugin.json` has a `version` again, and it matches the GitHub release. Installed copies update when
+  that number goes up, so every release must raise it (#43)
 - Claude plugin directory findings: skills and agents use only supported frontmatter keys, with the
   trigger wording moved into `description`; `privacy_policy` is out of both manifests (the link stays
   in the README); the pre-release hook asks the shell for the project folder
